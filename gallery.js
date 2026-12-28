@@ -21,49 +21,76 @@ function draw(t){
   byId('timer').textContent=seconds.toFixed(1).padStart(4,'0');
   seek.setAttribute('aria-valuetext',seconds.toFixed(1)+' 秒');
 }
+function align(t){
+  draw(t);
+  for(const v of videos){
+    const pos=Math.min(seconds,9.99);
+    if(v.readyState>=1&&Math.abs(v.currentTime-pos)>.01)v.currentTime=pos;
+  }
+}
 function pause(){
-  epoch++; playing=false;
+  const active=playing;
+  epoch++;playing=false;
   cancelAnimationFrame(loop);
   videos.forEach(v=>v.pause());
+  if(active){align(seconds);notice()}
   updatePlay();
 }
-function jump(t){
-  draw(t);
-  videos.forEach(v=>{if(v.readyState>=1)v.currentTime=Math.min(seconds,9.99)});
+function notice(text='',loading=false){
+  const status=byId('notice');
+  if(status.textContent===text)return;
+  status.textContent=text;
+  status.hidden=!text;
+  status.classList.toggle('buffering',loading);
+  byId('playPause').setAttribute('aria-busy',String(loading));
+}
+function buffered(v,t){
+  for(let i=0;i<v.buffered.length;i++){
+    if(v.buffered.start(i)<=t+.04&&v.buffered.end(i)>=t)return v.buffered.end(i)-t;
+  }
+  return 0;
+}
+function unavailable(token){
+  if(token!==epoch)return;
+  pause();setStill(true);notice('浏览器暂时无法同步播放，已切换至定帧。可用 MP4 链接查看原片。');
+}
+function prepare(){
+  const token=++epoch, start=performance.now();
+  videos.forEach(v=>{v.pause();v.muted=true;v.preload='auto';v.playbackRate=speed});
+  align(seconds);
+  function ready(){
+    if(!playing||token!==epoch)return;
+    if(videos.some(v=>v.error))return unavailable(token);
+    const wait=performance.now()-start;
+    if(wait>550)notice('正在缓冲两段转台视频…',true);
+    const need=Math.min(speed*1.25,Math.max(0,9.95-seconds));
+    const both=videos.every(v=>v.readyState>=3&&!v.seeking&&
+      (buffered(v,seconds)>=need||v.readyState===4||wait>4000));
+    if(!both&&wait<5000){loop=requestAnimationFrame(ready);return}
+    align(seconds);notice();
+    Promise.all(videos.map(v=>v.play())).catch(()=>unavailable(token));
+    loop=requestAnimationFrame(tick);
+  }
+  ready();
 }
 function tick(){
   if(!playing)return;
-  let [a,b]=videos;
-  if(a.ended||b.ended){pause();jump(0);play();return}
-  if(a.readyState>=3 && b.readyState>=3){
-    if(Math.abs(b.currentTime-a.currentTime)>.075&&!b.seeking)b.currentTime=a.currentTime;
-    draw(a.currentTime);
-  }else if(a.readyState<3&&b.readyState>=3&&Math.abs(b.currentTime-a.currentTime)>.15){
-    b.currentTime=a.currentTime;
+  const [a,b]=videos;
+  if(a.ended||b.ended){draw(0);prepare();return}
+  const gap=Math.abs(a.currentTime-b.currentTime);
+  if(gap>.08||(gap>.035&&videos.some(v=>v.readyState<3&&!v.seeking))){
+    draw(Math.min(a.currentTime,b.currentTime));prepare();return;
   }
+  if(a.readyState>=3&&b.readyState>=3)draw(Math.min(a.currentTime,b.currentTime));
   loop=requestAnimationFrame(tick);
 }
-function notice(text=''){
-  byId('notice').textContent=text;
-  byId('notice').hidden=!text;
-}
-async function play(){
+function play(){
   if(still)setStill(false);
   if(playing)return;
-  if(seconds>=9.98)jump(0);
-  const token=++epoch;
-  playing=true;updatePlay();notice();
-  for(const v of videos){v.muted=true;v.playbackRate=speed}
-  const timeout=setTimeout(()=>{if(playing&&epoch===token)notice('正在加载两段视频…')},650);
-  try{
-    await Promise.all(videos.map(v=>v.play()));
-    if(token!==epoch)return;
-    notice();tick();
-  }catch(e){
-    if(token!==epoch)return;
-    pause();setStill(true);notice('浏览器暂时无法同步播放，已切换至定帧。可用 MP4 链接查看原片。');
-  }finally{clearTimeout(timeout)}
+  if(seconds>=9.98)align(0);
+  playing=true;updatePlay();notice();prepare();
 }
+
 function toggle(){if(playing)pause();else play()}
 function freeze(t){
   const n=Math.max(0,Math.min(3,Math.round(t/2.5)));
@@ -82,7 +109,7 @@ function setStill(active){
   document.querySelector('.samples').hidden=!active;
   byId('rate').disabled=active;
   seek.step=active?'2.5':'0.01';seek.max='10';
-  if(active)freeze(seconds);else jump(seconds);
+  if(active)freeze(seconds);else align(seconds);
 }
 function routeTab(tab,replace=false){
   const url=tab==='compare'?'#'+current().slug:'#'+tab;
@@ -111,7 +138,7 @@ function select(at,route=true){
   videos.forEach((v,k)=>{
     let name=c.slug+'-'+variants[k];
     v.poster=path()+variants[k]+'/view-0.jpg';
-    v.src='media/'+name+'.mp4';v.load();v.playbackRate=speed;
+    v.preload='metadata';v.src='media/'+name+'.mp4';v.load();v.playbackRate=speed;
     all('[data-glb]')[k].href=assets+'/download/v1.0.0/'+name+'.glb';
     all('[data-mp4]')[k].href=assets+'/download/v1.0.0/'+name+'.mp4';
   });
@@ -154,7 +181,7 @@ for(let i=0;i<catalog.length;i++){
 byId('previous').onclick=()=>select(index-1);
 byId('next').onclick=()=>select(index+1);
 byId('playPause').onclick=toggle;
-byId('restart').onclick=()=>{pause();if(still)freeze(0);else jump(0)};
+byId('restart').onclick=()=>{pause();if(still)freeze(0);else align(0)};
 byId('rate').onclick=()=>{
   speed=({1:0.5,0.5:0.25,0.25:2,2:1})[speed];
   videos.forEach(v=>v.playbackRate=speed);byId('rate').textContent=speed+'×';
@@ -162,10 +189,10 @@ byId('rate').onclick=()=>{
 byId('motion').onclick=()=>{if(still)setStill(false);play()};
 byId('stills').onclick=()=>setStill(true);
 seek.onpointerdown=()=>{resumeAfterDrag=playing;pause()};
-seek.oninput=()=>{if(still)freeze(+seek.value);else jump(+seek.value)};
+seek.oninput=()=>{if(still)freeze(+seek.value);else align(+seek.value)};
 seek.onchange=()=>{if(resumeAfterDrag&&!still)play();resumeAfterDrag=false};
 seek.onpointercancel=()=>resumeAfterDrag=false;
-videos.forEach(v=>{v.addEventListener('loadedmetadata',()=>{if(!playing&&seconds>0&&!still)v.currentTime=Math.min(seconds,9.99)})});
+videos.forEach(v=>{v.addEventListener('loadedmetadata',()=>{if(seconds>0&&!still)v.currentTime=Math.min(seconds,9.99)})});
 all('[data-sec]').forEach(b=>b.onclick=()=>freeze(+b.dataset.sec));
 all('[data-zoom]').forEach(b=>b.onclick=()=>large(+b.dataset.zoom));
 all('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -180,5 +207,6 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('popstate',route);
-select(index,false);route();
+const initial=catalog.findIndex(c=>c.slug===location.hash.slice(1));
+select(initial<0?index:initial,false);route();
 
