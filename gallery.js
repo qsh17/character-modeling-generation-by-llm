@@ -51,8 +51,11 @@ function buffered(v,t){
   }
   return 0;
 }
-function unavailable(token){
+function unavailable(token,error){
   if(token!==epoch)return;
+  if(error?.name==='NotAllowedError'){
+    pause();notice('浏览器已阻止自动播放。点击播放键即可开始。');return;
+  }
   pause();setStill(true);notice('浏览器暂时无法同步播放，已切换至定帧。可用 MP4 链接查看原片。');
 }
 function prepare(){
@@ -69,7 +72,7 @@ function prepare(){
       (buffered(v,seconds)>=need||v.readyState===4||wait>4000));
     if(!both&&wait<5000){loop=requestAnimationFrame(ready);return}
     align(seconds);notice();
-    Promise.all(videos.map(v=>v.play())).catch(()=>unavailable(token));
+    Promise.all(videos.map(v=>v.play())).catch(error=>unavailable(token,error));
     loop=requestAnimationFrame(tick);
   }
   ready();
@@ -138,6 +141,7 @@ function showTab(tab,route=true){
   if(route)routeTab(tab);
 }
 function select(at,route=true){
+  const continuePlaying=playing;
   pause();notice();index=(at+catalog.length)%catalog.length;
   const c=current();
   byId('heading').textContent=c.name;
@@ -172,6 +176,7 @@ function select(at,route=true){
   if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=selected.offsetLeft-strip.offsetLeft-strip.clientWidth/2+selected.clientWidth/2;
   byId('indexLabel').textContent=c.id+' / '+pad(catalog.length);
   if(route){showTab('compare',false);routeTab('compare')}
+  if(continuePlaying&&!still)play();
 }
 function route(){
   const key=location.hash.slice(1),idx=catalog.findIndex(c=>c.slug===key);
@@ -179,14 +184,23 @@ function route(){
   showTab(tab,false);
   if(idx>=0&&idx!==index)select(idx,false);
 }
+let resumeAfterZoom=false;
 function large(k){
+  resumeAfterZoom=playing;
   pause();const panel=all('.panel')[k], dest=byId('viewer');
   byId('zoomtitle').textContent=current().name+'　/　'+panel.querySelector('h2').textContent;
   const src=k===0?byId('reference'):still?pictures[k-1]:videos[k-1];
   const el=src.cloneNode(false);el.removeAttribute('id');el.hidden=false;
   if(k===0)el.src=byId('png').href;
-  if(el.tagName==='VIDEO'){el.controls=true;el.preload='auto';el.addEventListener('loadedmetadata',()=>el.currentTime=seconds,{once:true})}
+  if(el.tagName==='VIDEO'){
+    el.controls=true;el.preload='auto';el.muted=true;el.playsInline=true;el.loop=true;
+    el.addEventListener('loadedmetadata',()=>{
+      el.currentTime=seconds;
+      el.playbackRate=speed;
+    },{once:true});
+  }
   dest.replaceChildren(el);dialog.showModal();
+  if(el.tagName==='VIDEO'&&resumeAfterZoom)el.play().catch(()=>{});
 }
 for(let i=0;i<catalog.length;i++){
   const c=catalog[i],btn=document.createElement('button');btn.className='thumb';btn.title=c.name;btn.setAttribute('aria-label',c.id+' '+c.name);
@@ -218,11 +232,60 @@ seek.onpointercancel=()=>resumeAfterDrag=false;
 videos.forEach(v=>{v.addEventListener('loadedmetadata',()=>{if(seconds>0&&!still)v.currentTime=Math.min(seconds,9.99)})});
 all('[data-sec]').forEach(b=>b.onclick=()=>freeze(+b.dataset.sec));
 all('[data-zoom]').forEach(b=>b.onclick=()=>large(+b.dataset.zoom));
+for(const video of videos){
+  const panel=video.parentElement;
+  panel.title='左右拖动同步转台 · 单击放大';
+  let drag=null;
+  panel.addEventListener('pointerdown',e=>{
+    if(still||!e.isPrimary||e.button!==0)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,active:false};
+  });
+  panel.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x;
+    if(!drag.active){
+      if(Math.abs(dx)<6)return;
+      if(Math.abs(e.clientY-drag.y)>Math.abs(dx)){drag=null;return}
+      panel.setPointerCapture(e.pointerId);
+      drag.active=true;drag.resume=playing;drag.time=seconds;
+      panel.classList.add('turning');pause();
+    }
+    const t=drag.time+dx*10/panel.clientWidth;
+    align((t%10+10)%10);
+  });
+  function finish(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    const {active,resume}=drag;
+    drag=null;
+    if(!active)return;
+    panel.classList.remove('turning');
+    if(resume&&!document.hidden)play();
+    if(e.type==='pointerup'){
+      const stop=click=>{click.preventDefault();click.stopImmediatePropagation()};
+      panel.addEventListener('click',stop,{once:true,capture:true});
+      setTimeout(()=>panel.removeEventListener('click',stop,true),0);
+    }
+  }
+  panel.addEventListener('pointerup',finish);
+  panel.addEventListener('pointercancel',finish);
+  panel.addEventListener('lostpointercapture',e=>{if(e.target===panel)finish(e)});
+  panel.addEventListener('pointerleave',()=>{if(!drag?.active)drag=null});
+}
 all('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 all('.release').forEach(a=>a.href=assets+'/tag/v1.0.0');
 byId('close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-dialog.onclose=()=>byId('viewer').replaceChildren();
+dialog.onclose=()=>{
+  const clip=byId('viewer').querySelector('video');
+  if(clip&&clip.readyState>=2){
+    resumeAfterZoom=!clip.paused;
+    align(clip.currentTime);
+    clip.pause();
+  }
+  byId('viewer').replaceChildren();
+  if(resumeAfterZoom&&!document.hidden&&!byId('compare').hidden)play();
+  resumeAfterZoom=false;
+};
 document.addEventListener('keydown',e=>{
  if(dialog.open||byId('compare').hidden||e.ctrlKey||e.altKey||e.metaKey||e.target===seek)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}
@@ -232,4 +295,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('popstate',route);
 const initial=catalog.findIndex(c=>c.slug===location.hash.slice(1));
 select(initial<0?index:initial,false);route();
+const requested=new URLSearchParams(location.search).get('play');
+const autoplay=requested==='1'||(requested===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(autoplay&&!byId('compare').hidden){
+  const start=()=>{
+    if(document.hidden)return;
+    document.removeEventListener('visibilitychange',start);
+    if(!byId('compare').hidden&&!dialog.open&&!still)play();
+  };
+  if(document.hidden)document.addEventListener('visibilitychange',start);
+  else start();
+}
 

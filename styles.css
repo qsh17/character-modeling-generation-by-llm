@@ -18,6 +18,8 @@ h1{margin-top:9px;font:normal clamp(46px,4.8vw,78px)/1.04 var(--serif);letter-sp
 .switcher button:hover,.zoomhead button:hover{border-color:var(--mint);color:var(--mint)}.flip{transform:rotate(180deg)}
 .panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,21px)}
 .art{position:relative;width:100%;overflow:hidden;display:block;background:#090c0d;border-radius:8px;aspect-ratio:1;isolation:isolate;cursor:zoom-in}
+.art:has(video:not([hidden])){touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.art.turning{cursor:grabbing}
 .art:after{content:"";position:absolute;inset:0;border:1px solid #ffffff0e;pointer-events:none;border-radius:8px}
 .ref .art{background:radial-gradient(ellipse at 51% 42%,#394447,#242d2f 68%,#20282b)}
 .ref .art>img{padding:12px}.ref .art.opaque{background:#090c0d}.ref .art.opaque>img{padding:0}
