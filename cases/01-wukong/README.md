@@ -1,4 +1,4 @@
-[返回全部角色](../../README.md) · [任务正文](../../prompt.txt) · [查看原图](reference.png)
+[同步转台](https://qsh17.github.io/character-modeling-generation-by-llm/#01-wukong) · [返回全部角色](../../README.md) · [任务正文](../../prompt.txt) · [查看原图](reference.png)
 
 # 01 · 悟空 Wukong
 

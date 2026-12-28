@@ -1,0 +1,184 @@
+'use strict';
+const byId=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const assets='https://github.com/qsh17/character-modeling-generation-by-llm/releases';
+const variants=['gpt-6.3','deepseek-1214'];
+const videos=[byId('v1'),byId('v2')], pictures=all('.freeze');
+const seek=byId('time'), dialog=byId('zoom');
+let index=4, seconds=0, playing=false, speed=1, still=false, epoch=0, loop=0, resumeAfterDrag=false;
+const pad=n=>String(n).padStart(2,'0');
+const current=()=>catalog[index];
+const path=()=> 'cases/'+current().slug+'/';
+function updatePlay(){
+  byId('glyph').setAttribute('href',playing?'#pause':'#play');
+  byId('playPause').setAttribute('aria-label',playing?'暂停':'同步播放');
+  byId('playPause').setAttribute('aria-pressed',String(playing));
+}
+function draw(t){
+  seconds=Math.max(0,Math.min(t,10));
+  seek.value=seconds;
+  seek.style.setProperty('--p',seconds*10+'%');
+  byId('timer').textContent=seconds.toFixed(1).padStart(4,'0');
+  seek.setAttribute('aria-valuetext',seconds.toFixed(1)+' 秒');
+}
+function pause(){
+  epoch++; playing=false;
+  cancelAnimationFrame(loop);
+  videos.forEach(v=>v.pause());
+  updatePlay();
+}
+function jump(t){
+  draw(t);
+  videos.forEach(v=>{if(v.readyState>=1)v.currentTime=Math.min(seconds,9.99)});
+}
+function tick(){
+  if(!playing)return;
+  let [a,b]=videos;
+  if(a.ended||b.ended){pause();jump(0);play();return}
+  if(a.readyState>=3 && b.readyState>=3){
+    if(Math.abs(b.currentTime-a.currentTime)>.075&&!b.seeking)b.currentTime=a.currentTime;
+    draw(a.currentTime);
+  }else if(a.readyState<3&&b.readyState>=3&&Math.abs(b.currentTime-a.currentTime)>.15){
+    b.currentTime=a.currentTime;
+  }
+  loop=requestAnimationFrame(tick);
+}
+function notice(text=''){
+  byId('notice').textContent=text;
+  byId('notice').hidden=!text;
+}
+async function play(){
+  if(still)setStill(false);
+  if(playing)return;
+  if(seconds>=9.98)jump(0);
+  const token=++epoch;
+  playing=true;updatePlay();notice();
+  for(const v of videos){v.muted=true;v.playbackRate=speed}
+  const timeout=setTimeout(()=>{if(playing&&epoch===token)notice('正在加载两段视频…')},650);
+  try{
+    await Promise.all(videos.map(v=>v.play()));
+    if(token!==epoch)return;
+    notice();tick();
+  }catch(e){
+    if(token!==epoch)return;
+    pause();setStill(true);notice('浏览器暂时无法同步播放，已切换至定帧。可用 MP4 链接查看原片。');
+  }finally{clearTimeout(timeout)}
+}
+function toggle(){if(playing)pause();else play()}
+function freeze(t){
+  const n=Math.max(0,Math.min(3,Math.round(t/2.5)));
+  pictures.forEach((img,k)=>img.src=path()+variants[k]+'/view-'+n+'.jpg');
+  all('[data-sec]').forEach(el=>el.classList.toggle('active',Number(el.dataset.sec)===n*2.5));
+  draw(n*2.5);
+}
+function setStill(active){
+  pause();notice();still=active;
+  videos.forEach(v=>v.hidden=active);
+  pictures.forEach(p=>p.hidden=!active);
+  byId('stills').classList.toggle('selected',active);
+  byId('motion').classList.toggle('selected',!active);
+  byId('stills').setAttribute('aria-pressed',String(active));
+  byId('motion').setAttribute('aria-pressed',String(!active));
+  document.querySelector('.samples').hidden=!active;
+  byId('rate').disabled=active;
+  seek.step=active?'2.5':'0.01';seek.max='10';
+  if(active)freeze(seconds);else jump(seconds);
+}
+function routeTab(tab,replace=false){
+  const url=tab==='compare'?'#'+current().slug:'#'+tab;
+  if(location.hash!==url){if(replace)history.replaceState(null,'',url);else history.pushState(null,'',url)}
+}
+function showTab(tab,route=true){
+  if(tab!=='compare')pause();
+  all('[data-tab]').forEach(btn=>{
+    const active=btn.dataset.tab===tab;
+    btn.classList.toggle('selected',active);btn.setAttribute('aria-current',active?'page':'false');
+    byId(btn.dataset.tab).hidden=!active;
+  });
+  if(route)routeTab(tab);
+}
+function select(at,route=true){
+  pause();notice();index=(at+catalog.length)%catalog.length;
+  const c=current();
+  byId('heading').textContent=c.name;
+  document.title=c.name+' · Character Studies';
+  byId('number').textContent=c.id;
+  byId('reference').src=byId('png').href=path()+'reference.png';
+  byId('reference').alt=c.name+' 参考图';
+  byId('reference').parentElement.classList.toggle('opaque',index<2);
+  byId('png').download=c.slug+'-reference.png';
+  draw(0);
+  videos.forEach((v,k)=>{
+    let name=c.slug+'-'+variants[k];
+    v.poster=path()+variants[k]+'/view-0.jpg';
+    v.src='media/'+name+'.mp4';v.load();v.playbackRate=speed;
+    all('[data-glb]')[k].href=assets+'/download/v1.0.0/'+name+'.glb';
+    all('[data-mp4]')[k].href=assets+'/download/v1.0.0/'+name+'.mp4';
+  });
+  if(still)freeze(0);
+  const strip=byId('strip'),selected=strip.children[index];
+  for(const el of strip.children){
+    el.classList.toggle('active',el===selected);el.setAttribute('aria-pressed',String(el===selected));
+  }
+  if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=selected.offsetLeft-strip.offsetLeft-strip.clientWidth/2+selected.clientWidth/2;
+  byId('indexLabel').textContent=c.id+' / '+pad(catalog.length);
+  if(route){showTab('compare',false);routeTab('compare')}
+}
+function route(){
+  const key=location.hash.slice(1),idx=catalog.findIndex(c=>c.slug===key);
+  const tab=['data','method'].includes(key)?key:'compare';
+  showTab(tab,false);
+  if(idx>=0&&idx!==index)select(idx,false);
+}
+function large(k){
+  pause();const panel=all('.panel')[k], dest=byId('viewer');
+  byId('zoomtitle').textContent=current().name+'　/　'+panel.querySelector('h2').textContent;
+  const src=k===0?byId('reference'):still?pictures[k-1]:videos[k-1];
+  const el=src.cloneNode(false);el.removeAttribute('id');el.hidden=false;
+  if(el.tagName==='VIDEO'){el.controls=true;el.preload='auto';el.addEventListener('loadedmetadata',()=>el.currentTime=seconds,{once:true})}
+  dest.replaceChildren(el);dialog.showModal();
+}
+for(let i=0;i<catalog.length;i++){
+  const c=catalog[i],btn=document.createElement('button');btn.className='thumb';btn.title=c.name;btn.setAttribute('aria-label',c.id+' '+c.name);
+  btn.innerHTML='<img loading="eager" alt="" src="web/'+c.slug+'.webp"><span class="num">'+c.id+'</span>';
+  btn.onclick=()=>select(i);byId('strip').append(btn);
+  const tr=document.createElement('tr');
+  let cells='<td><button>'+c.id+'　'+c.name+'</button></td>';
+  for(const key of ['triangles','bones','materials','images']){
+    const values=c.pair.map(p=>p[key].toLocaleString('en-US'));
+    cells+='<td>'+values[0]+'<i>/</i><span>'+values[1]+'</span></td>';
+  }
+  tr.innerHTML=cells;tr.querySelector('button').onclick=()=>{select(i);window.scrollTo(0,0)};
+  byId('values').append(tr);
+}
+byId('previous').onclick=()=>select(index-1);
+byId('next').onclick=()=>select(index+1);
+byId('playPause').onclick=toggle;
+byId('restart').onclick=()=>{pause();if(still)freeze(0);else jump(0)};
+byId('rate').onclick=()=>{
+  speed=({1:0.5,0.5:0.25,0.25:2,2:1})[speed];
+  videos.forEach(v=>v.playbackRate=speed);byId('rate').textContent=speed+'×';
+};
+byId('motion').onclick=()=>{if(still)setStill(false);play()};
+byId('stills').onclick=()=>setStill(true);
+seek.onpointerdown=()=>{resumeAfterDrag=playing;pause()};
+seek.oninput=()=>{if(still)freeze(+seek.value);else jump(+seek.value)};
+seek.onchange=()=>{if(resumeAfterDrag&&!still)play();resumeAfterDrag=false};
+seek.onpointercancel=()=>resumeAfterDrag=false;
+videos.forEach(v=>{v.addEventListener('loadedmetadata',()=>{if(!playing&&seconds>0&&!still)v.currentTime=Math.min(seconds,9.99)})});
+all('[data-sec]').forEach(b=>b.onclick=()=>freeze(+b.dataset.sec));
+all('[data-zoom]').forEach(b=>b.onclick=()=>large(+b.dataset.zoom));
+all('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+all('.release').forEach(a=>a.href=assets+'/tag/v1.0.0');
+byId('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onclose=()=>byId('viewer').replaceChildren();
+document.addEventListener('keydown',e=>{
+ if(dialog.open||byId('compare').hidden||e.ctrlKey||e.altKey||e.metaKey||e.target===seek)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&(!e.target.matches('button,a')||e.target.matches('.thumb,#playPause,[data-tab]'))){e.preventDefault();toggle()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('popstate',route);
+select(index,false);route();
+
