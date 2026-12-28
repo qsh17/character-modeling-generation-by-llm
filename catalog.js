@@ -226,5 +226,24 @@ const catalog = [
         "images": 11
       }
     ]
+  },
+  {
+    "id": "13",
+    "name": "Tempest",
+    "slug": "13-tempest",
+    "pair": [
+      {
+        "triangles": 168928,
+        "bones": 63,
+        "materials": 6,
+        "images": 10
+      },
+      {
+        "triangles": 208418,
+        "bones": 56,
+        "materials": 21,
+        "images": 43
+      }
+    ]
   }
 ];

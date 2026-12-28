@@ -11,3 +11,4 @@ case_id,character,seconds,tools,tool_errors,reads,resumes,missing_usage,uncached
 10,Jade Sentinel,5767,188,5,37,0,0,324870,26570240,264669
 11,Riptide,5918,180,0,70,1,1,107005,29624960,260140
 12,Ivory Tempest,6473,203,1,59,0,0,310871,39538816,314449
+13,Tempest,4523,218,5,67,0,0,843761,40701696,275210

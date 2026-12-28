@@ -9,7 +9,7 @@
 
 [![点击播放 Tide Navigator 的两组同步转台](web/overview.jpg)](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#05-tide-navigator)
 
-**12 张原图，24 个带骨骼的角色模型，24 段 10 秒转台。** 点击上方大图进入[展厅](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#05-tide-navigator)，两组转台会自动同步播放。左右拖动任一转台画面，可以同时查看两件作品的侧面与背面。按空格暂停或继续，用左右方向键切换角色。
+**13 张原图，26 个带骨骼的角色模型，26 段 10 秒转台。** 点击上方大图进入[展厅](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#05-tide-navigator)，两组转台会自动同步播放。左右拖动任一转台画面，可以同时查看两件作品的侧面与背面。按空格暂停或继续，用左右方向键切换角色。
 
 每题使用同一张原图和同一份提示词。两组作品来自不同批次，运行环境、推理档位和渲染条件有差异。下方保留各自的原始画面，方便逐题观察。
 
@@ -31,18 +31,20 @@
 | [10 Jade Sentinel](cases/10-jade-sentinel/README.md) | [<img src="web/10-jade-sentinel.webp" width="204" alt="参考图">](cases/10-jade-sentinel/reference.png) | [<img src="cases/10-jade-sentinel/gpt-6.3/view-0.jpg" width="208" alt="GPT-6.3 Astra">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#10-jade-sentinel)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/10-jade-sentinel-gpt-6.3.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/10-jade-sentinel-gpt-6.3.mp4) | [<img src="cases/10-jade-sentinel/deepseek-1214/view-0.jpg" width="208" alt="DeepSeek-V4.1-Flash-1214">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#10-jade-sentinel)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/10-jade-sentinel-deepseek-1214.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/10-jade-sentinel-deepseek-1214.mp4) |
 | [11 Riptide](cases/11-riptide/README.md) | [<img src="web/11-riptide.webp" width="204" alt="参考图">](cases/11-riptide/reference.png) | [<img src="cases/11-riptide/gpt-6.3/view-0.jpg" width="208" alt="GPT-6.3 Astra">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#11-riptide)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/11-riptide-gpt-6.3.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/11-riptide-gpt-6.3.mp4) | [<img src="cases/11-riptide/deepseek-1214/view-0.jpg" width="208" alt="DeepSeek-V4.1-Flash-1214">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#11-riptide)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/11-riptide-deepseek-1214.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/11-riptide-deepseek-1214.mp4) |
 | [12 Ivory Tempest](cases/12-ivory-tempest/README.md) | [<img src="web/12-ivory-tempest.webp" width="204" alt="参考图">](cases/12-ivory-tempest/reference.png) | [<img src="cases/12-ivory-tempest/gpt-6.3/view-0.jpg" width="208" alt="GPT-6.3 Astra">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#12-ivory-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-gpt-6.3.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-gpt-6.3.mp4) | [<img src="cases/12-ivory-tempest/deepseek-1214/view-0.jpg" width="208" alt="DeepSeek-V4.1-Flash-1214">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#12-ivory-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-deepseek-1214.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-deepseek-1214.mp4) |
+| [13 Tempest](cases/13-tempest/README.md) | [<img src="web/13-tempest.webp" width="204" alt="参考图">](cases/13-tempest/reference.png) | [<img src="cases/13-tempest/gpt-6.3/view-0.jpg" width="208" alt="GPT-6.3 Astra">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#13-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-gpt-6.3.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-gpt-6.3.mp4) | [<img src="cases/13-tempest/deepseek-1214/view-0.jpg" width="208" alt="DeepSeek-V4.1-Flash-1214">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#13-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-deepseek-1214.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-deepseek-1214.mp4) |
 
 ## 样例与方法
 
-- 每题只有一张原图。任务要求匹配角色的外观、比例、轮廓和材质，制作可编辑骨架、UV 和贴图，检查导出结果，交付 GLB 和静态角色的 10 秒环绕视频。英文任务正文保留了原来的转义与换行。
+- 每题只有一张原图。任务要求匹配角色的外观、比例、轮廓和材质，制作可编辑骨架、UV 和贴图，检查导出结果，交付 GLB 和静态角色的 10 秒环绕视频。同题两边的原图和提示词完全一致。[01–12](prompt.txt) 与 [13](cases/13-tempest/prompt.txt) 的英文正文相同，保留了各自的换行和转义。
 - 悟空的两次历史试做使用了像素相同的原图，选用 Wukong 这一份。Cinder Warden 采用首版。后续精修、技能动画和加音效版本均未纳入。
-- GPT-6.3 使用历史作品，未重跑。01 为 xhigh，02 为 max，03–12 为 ultra。DeepSeek 通过 MiniMax 套餐运行，服务端模型标识为 DeepSeek-Flash，按[平台版本说明](https://platform.minimax.cn/docs/pricing/overview)记录为 1214 版，使用 max 思考档。
-- DeepSeek 每题使用独立会话和目录，不限制单题总时间、工具调用次数或看图次数。01、02 因上传超时续接，04 因单次回复截断和服务错误续接，11 因客户端内存异常续接。续接仍使用原图和原提示词。前五题首次请求的单次回复上限为 32,000 token，续接和后续新题为 131,072 token。
+- GPT-6.3 使用历史作品，未重跑。01 为 xhigh，02 和 13 为 max，03–12 为 ultra。DeepSeek 通过 MiniMax 套餐运行，服务端模型标识为 DeepSeek-Flash，按[平台版本说明](https://platform.minimax.cn/docs/pricing/overview)记录为 1214 版。01–12 用 max 档，13 用 default 档。
+- DeepSeek 的 01–12 每题使用独立会话和目录，不限制单题总时间、工具调用次数或看图次数。01、02 因上传超时续接，04 因单次回复截断和服务错误续接，11 因客户端内存异常续接。续接仍使用原图和原提示词。前五题首次请求的单次回复上限为 32,000 token，续接和 06–12 为 131,072 token。
+- 13 取双方首次交付的成品。DeepSeek 在建模前另查看了两张本地截图，计入读图次数。两边的初始输入相同，不能据此认定运行中看到的画面也相同。
 - 两组使用各自生成的转台画面。视频按相同时间点抽帧，起始角度、透视、灯光和构图可能不同。背面等原图不可见的细节由模型推断。
 
 ## 文件检查
 
-两组 24 个 GLB 均用 Blender 5.0.1 重新导入。每个模型抽测两个非根关节，各旋转 15° 后检查顶点位置是否改变，再恢复姿势。两组视频均完整解码，并按实际帧数和帧率核对时长。各题的骨骼数与三角面数按重新导入结果统计。
+两组 26 个 GLB 均用 Blender 5.0.1 重新导入。每个模型抽测两个非根关节，各旋转 15° 后检查顶点位置是否改变，再恢复姿势。两组视频均完整解码，并按实际帧数和帧率核对时长。按导入后的场景统计网格和三角面，每份均含一个用于显示骨骼的辅助球，计 1 个网格、80 个三角面。
 
 这些检查只说明文件可读取、抽测关节有网格跟随以及视频时长符合要求。未对全部关节、拓扑质量和视觉还原度作盲评。三角面数量不作为质量分数。
 
@@ -57,6 +59,6 @@ gh release download v1.0.0 --repo qsh17/character-modeling-generation-by-llm --d
 sha256sum -c SHA256SUMS
 \`\`\`
 
-[DeepSeek 运行记录](data/deepseek-runs.csv) 中 \`seconds\` 含渲染、重试和等待时间。运行有重叠，各题耗时不能相加作为实际历时。读图数按工具返回的图片附件计，包含重复查看。Token 统计只含有用量回执的请求。未记录对照组的同口径用量，未将缺失值记为零。
+[DeepSeek 运行记录](data/deepseek-runs.csv) 中 \`seconds\` 含渲染、重试和等待时间。运行有重叠，各题耗时不能相加作为实际历时。读图数按工具返回的图片附件计，包含重复查看。01–12 只统计有用量回执的请求。13 取自 169 条有用量记录的回复，`output` 为正文与推理两项之和。未记录对照组的同口径用量，未将缺失值记为零。
 
 参考图与角色设计的权利归相应权利人所有。仓库未授予第三方素材的再许可。

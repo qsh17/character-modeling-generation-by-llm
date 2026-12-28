@@ -158,7 +158,7 @@ function select(at,route=true){
     if(current()===c)reference.src=byId('png').href;
   });
   byId('reference').alt=c.name+' 参考图';
-  byId('reference').parentElement.classList.toggle('opaque',index<2);
+  byId('reference').parentElement.classList.toggle('opaque',['01','02','13'].includes(c.id));
   byId('png').download=c.slug+'-reference.png';
   draw(0);
   videos.forEach((v,k)=>{
@@ -202,6 +202,8 @@ function large(k){
   dest.replaceChildren(el);dialog.showModal();
   if(el.tagName==='VIDEO'&&resumeAfterZoom)el.play().catch(()=>{});
 }
+byId('total').textContent=pad(catalog.length);
+byId('strip').style.setProperty('--columns',catalog.length);
 for(let i=0;i<catalog.length;i++){
   const c=catalog[i],btn=document.createElement('button');btn.className='thumb';btn.title=c.name;btn.setAttribute('aria-label',c.id+' '+c.name);
   btn.innerHTML='<img loading="eager" alt="" src="web/'+c.slug+'.webp"><span class="num">'+c.id+'</span>';

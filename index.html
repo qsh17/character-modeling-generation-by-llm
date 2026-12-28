@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111416">
-<meta name="description" content="12 张原图，24 个带骨骼的角色模型。并排查看 GPT-6.3 Astra 和 DeepSeek 1214 的转台视频，检查细节并下载 GLB。">
+<meta name="description" content="13 张原图，26 个带骨骼的角色模型。并排查看 GPT-6.3 Astra 和 DeepSeek 1214 的转台视频，检查细节并下载 GLB。">
 <title>Character Studies · 单图角色建模对照</title>
 <meta property="og:title" content="Character Studies · 单图角色建模对照">
-<meta property="og:description" content="12 张参考图，24 个模型。同步对照两组角色的轮廓、材质和转台视频。">
+<meta property="og:description" content="13 张参考图，26 个模型。同步对照两组角色的轮廓、材质和转台视频。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://qsh17.github.io/character-modeling-generation-by-llm/web/overview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="styles.css?v=5">
-<script src="catalog.js" defer></script>
-<script src="gallery.js?v=5" defer></script>
+<link rel="stylesheet" href="styles.css?v=6">
+<script src="catalog.js?v=6" defer></script>
+<script src="gallery.js?v=6" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -39,7 +39,7 @@
 <div class="hero">
 <div><div class="eyebrow"><span class="dash"></span> SINGLE IMAGE TO 3D <span class="divider">/</span> 单图角色建模</div>
 <h1 id="heading" aria-live="polite">Tide Navigator</h1></div>
-<div class="switcher"><button id="previous" aria-label="上一个角色" title="上一件（←）"><svg class="flip"><use href="#arrow"/></svg></button><span><b id="number">05</b> <i>/</i> 12</span><button id="next" aria-label="下一个角色" title="下一件（→）"><svg><use href="#arrow"/></svg></button></div>
+<div class="switcher"><button id="previous" aria-label="上一个角色" title="上一件（←）"><svg class="flip"><use href="#arrow"/></svg></button><span><b id="number">05</b> <i>/</i> <span id="total">13</span></span><button id="next" aria-label="下一个角色" title="下一件（→）"><svg><use href="#arrow"/></svg></button></div>
 </div>
 <div class="showcase" id="stage">
 <div class="panels">
@@ -73,20 +73,20 @@
 </section>
 <section id="data" class="extra" hidden>
 <div class="eyebrow"><span class="dash"></span> MEASUREMENTS</div><h1>测试数据</h1>
-<p>每组从左到右为 GPT-6.3 Astra 和 DeepSeek 1214。点击角色名可回到作品对照。三角面和骨骼数量反映资产结构，不代表还原质量。</p>
+<p>每组从左到右为 GPT-6.3 Astra 和 DeepSeek 1214。点击角色名可回到作品对照。三角面按 Blender 导入后的场景计数，每份包含用于显示骨骼的 80 个三角面。面数和骨骼数不能衡量还原度。</p>
 <div class="scroll"><table><thead><tr><th>角色</th><th>三角面</th><th>骨骼</th><th>材质</th><th>内嵌图</th></tr></thead><tbody id="values"></tbody></table></div>
 <div class="actions"><a href="data/measurements.csv" download>两组测量数据 ↓</a><a href="data/deepseek-runs.csv" download>DeepSeek 运行记录 ↓</a></div>
 </section>
 <section id="method" class="extra" hidden>
 <div class="eyebrow"><span class="dash"></span> METHODOLOGY</div><h1>实验说明</h1>
 <div class="notes">
-<h2>01　输入与任务</h2><p>12 张不同的参考图，每题只输入一张图和<a href="prompt.txt" target="_blank" rel="noopener">相同的英文任务正文</a>。目标是还原角色外观、制作材质和可编辑骨架，交付 GLB 及 10 秒环绕视频。悟空仅采用 Wukong 版本，Cinder Warden 使用首版。</p>
-<h2>02　两批运行</h2><p>GPT-6.3 Astra 采用已有作品，01 的档位为 xhigh，02 为 max，其余为 ultra。DeepSeek-V4.1-Flash-1214 通过 MiniMax 套餐使用 max 档，每题独立运行，无单题总时长、工具次数和视觉回看次数上限。01、02、04、11 因网络、单次回复截断或客户端问题在原会话续接。运行环境和档位存在差异，实验不作胜负排名。</p>
+<h2>01　输入与任务</h2><p>13 张参考图，每题给两边提交同一张原图和同一份英文提示词。<a href="prompt.txt">01–12</a> 和 <a href="cases/13-tempest/prompt.txt">13</a> 的正文相同，换行和转义有差别。任务要求复现角色外观、制作材质和可编辑骨架，交付 GLB 及 10 秒环绕视频。悟空选用 Wukong，Cinder Warden 采用首版。</p>
+<h2>02　两批运行</h2><p>GPT-6.3 Astra 使用已有作品，01 为 xhigh，02、13 为 max，03–12 为 ultra。DeepSeek-V4.1-Flash-1214 通过 MiniMax 套餐运行，01–12 为 max，13 为 default。01–12 未限制单题总时长、工具次数或看图次数，01、02、04、11 在原会话续接。13 使用双方首次交付的成品，DeepSeek 建模前还查看过两张本地截图。</p>
 <h2>03　观看方式</h2><p>两段转台按时间同步。左右拖动任一视频可同时改变两段视频的进度，单击可放大。各自的机位、起始角度、转动方向、灯光和渲染配置可能不同。参考图放大时加载原始 PNG。定帧取自原视频，播放使用轻量预览，MP4 链接可下载原始成片。单图看不到的部分由模型推断。</p>
-<h2>04　文件检查</h2><p>24 份 GLB 均重新导入 Blender 5.0.1。每份抽测两个非根关节，旋转 15° 后确认网格顶点随之移动。24 段视频均完整解码，时长均为 10 秒。没有对全部关节、网格拓扑或角色还原度进行盲评。</p>
-</div><div class="actions"><a href="prompt.txt" download>原始提示词 ↓</a><a class="release">全部原始文件 ↗</a></div>
+<h2>04　文件检查</h2><p>26 份 GLB 均重新导入 Blender 5.0.1。每份抽测两个非根关节，旋转 15° 后确认网格顶点随之移动。26 段视频均完整解码，时长均为 10 秒。没有对全部关节、网格拓扑或角色还原度进行盲评。</p>
+</div><div class="actions"><a href="prompt.txt" download>提示词 01–12 ↓</a><a href="cases/13-tempest/prompt.txt" download>提示词 13 ↓</a><a class="release">全部原始文件 ↗</a></div>
 </section>
 </main>
-<footer class="wrap"><span>12 张原图　/　24 个模型　/　24 段转台</span><a class="release">下载原始文件 <svg><use href="#out"/></svg></a></footer>
+<footer class="wrap"><span>13 张原图　/　26 个模型　/　26 段转台</span><a class="release">下载原始文件 <svg><use href="#out"/></svg></a></footer>
 <dialog id="zoom"><div class="zoomhead"><span id="zoomtitle"></span><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div><div id="viewer"></div></dialog>
 </body></html>
