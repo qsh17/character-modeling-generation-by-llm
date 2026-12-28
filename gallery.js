@@ -25,6 +25,7 @@ function align(t){
   draw(t);
   for(const v of videos){
     const pos=Math.min(seconds,9.99);
+    if(v.readyState===0&&pos>0)v.preload='auto';
     if(v.readyState>=1&&Math.abs(v.currentTime-pos)>.01)v.currentTime=pos;
   }
 }
@@ -92,14 +93,26 @@ function play(){
 }
 
 function toggle(){if(playing)pause();else play()}
+let frameRequest=0;
 function freeze(t){
+  const frame=++frameRequest;
   const n=Math.max(0,Math.min(3,Math.round(t/2.5)));
-  pictures.forEach((img,k)=>img.src=path()+variants[k]+'/view-'+n+'.jpg');
+  const next=variants.map(variant=>path()+variant+'/view-'+n+'.jpg');
+  byId('stage').classList.add('pending');
+  const timer=setTimeout(()=>{if(still&&frame===frameRequest)notice('正在加载这一组定帧…',true)},400);
+  Promise.all(pictures.map((img,k)=>{
+    img.src=next[k];return img.decode();
+  })).then(()=>{
+    if(frame===frameRequest&&still){byId('stage').classList.remove('pending');notice()}
+  }).catch(()=>{
+    if(frame===frameRequest&&still)notice('定帧加载未完成，点击时间点可重试。')
+  }).finally(()=>clearTimeout(timer));
   all('[data-sec]').forEach(el=>el.classList.toggle('active',Number(el.dataset.sec)===n*2.5));
   draw(n*2.5);
 }
 function setStill(active){
   pause();notice();still=active;
+  if(!active)byId('stage').classList.remove('pending');
   videos.forEach(v=>v.hidden=active);
   pictures.forEach(p=>p.hidden=!active);
   byId('stills').classList.toggle('selected',active);
@@ -130,7 +143,8 @@ function select(at,route=true){
   byId('heading').textContent=c.name;
   document.title=c.name+' · Character Studies';
   byId('number').textContent=c.id;
-  byId('reference').src=byId('png').href=path()+'reference.png';
+  byId('png').href=path()+'reference.png';
+  byId('reference').src=path()+'reference.webp';
   byId('reference').alt=c.name+' 参考图';
   byId('reference').parentElement.classList.toggle('opaque',index<2);
   byId('png').download=c.slug+'-reference.png';
@@ -138,7 +152,7 @@ function select(at,route=true){
   videos.forEach((v,k)=>{
     let name=c.slug+'-'+variants[k];
     v.poster=path()+variants[k]+'/view-0.jpg';
-    v.preload='metadata';v.src='media/'+name+'.mp4';v.load();v.playbackRate=speed;
+    v.preload='none';v.src='media/'+name+'.mp4';v.load();v.playbackRate=speed;
     all('[data-glb]')[k].href=assets+'/download/v1.0.0/'+name+'.glb';
     all('[data-mp4]')[k].href=assets+'/download/v1.0.0/'+name+'.mp4';
   });
@@ -162,6 +176,7 @@ function large(k){
   byId('zoomtitle').textContent=current().name+'　/　'+panel.querySelector('h2').textContent;
   const src=k===0?byId('reference'):still?pictures[k-1]:videos[k-1];
   const el=src.cloneNode(false);el.removeAttribute('id');el.hidden=false;
+  if(k===0)el.src=byId('png').href;
   if(el.tagName==='VIDEO'){el.controls=true;el.preload='auto';el.addEventListener('loadedmetadata',()=>el.currentTime=seconds,{once:true})}
   dest.replaceChildren(el);dialog.showModal();
 }
