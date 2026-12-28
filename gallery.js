@@ -144,7 +144,15 @@ function select(at,route=true){
   document.title=c.name+' · Character Studies';
   byId('number').textContent=c.id;
   byId('png').href=path()+'reference.png';
-  byId('reference').src=path()+'reference.webp';
+  const reference=byId('reference'), detail=new Image();
+  reference.src='web/'+c.slug+'.webp';
+  detail.fetchPriority='high';
+  detail.src=path()+'reference.webp';
+  detail.decode().then(()=>{
+    if(current()===c)reference.src=detail.src;
+  }).catch(()=>{
+    if(current()===c)reference.src=byId('png').href;
+  });
   byId('reference').alt=c.name+' 参考图';
   byId('reference').parentElement.classList.toggle('opaque',index<2);
   byId('png').download=c.slug+'-reference.png';
