@@ -1,0 +1,27 @@
+Create a 3D model of the referenced character including materials and editable rig\
+\
+\## REFERENCES\
+\
+\- Preserve its distinctive anatomy and face\
+\- Match the reference's identity, silhouette, anatomy, proportions, colors, and distinctive details from multiple angles\
+\- The 3D model should be indistinguishable from the reference\
+\
+\## SHAPE AND MESH CONSTRUCTION\
+\
+\- Use connected, clean, deformation-friendly surfaces for continuous anatomy; coherent attachment for separate rigid parts . No intersecting piles of primitives\
+\- Geometry serves silhouette and deformation; avoid excessive eyes, hidden geometry or repeated detail\
+&#x20; \- Hair/fur/feathers must look intentional and survive export, not become arbitrary triangular spikes\
+\
+\## UVS, TEXTURES AND MATERIALS\
+\
+\- Create clean UVs with discreet seams, consistent density and padding\
+&#x20; \- Inspect highlighted seam borders, checker distortion and textured seams across moving joints\
+\- Match the reference's materials with editable source and exportable PBR/embedded textures\
+&#x20; \- Preserve appearance in the production asset, not just the authoring viewport\
+\
+\## CRITIQUE, IMPROVEMENT AND REGRESSION CHECKS\
+\
+\- Compare references and before/after exports; fix the largest visual defects\
+\- Inspect the actual production asset from multiple angles and in motion\
+\
+Return the GLB and a 10 second orbit video of the unanimated created character.
