@@ -3,3 +3,9 @@
 *.jpg binary
 *.glb binary
 *.mp4 binary
+*.webp binary
+*.stl binary
+*.step -text
+*.csv -text
+parts/** -text
+series/** -text
