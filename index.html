@@ -1,92 +1,231 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>
+if (/^#(?:0[1-9]|1[0-3])-/.test(location.hash) || new URLSearchParams(location.search).has('play') || ['#data','#method','#compare'].includes(location.hash)) location.replace('pairs.html'+location.search+location.hash);
+</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111416">
-<meta name="description" content="13 张原图，26 个带骨骼的角色模型。并排查看 GPT-6.3 Astra 和 DeepSeek 1214 的转台视频，检查细节并下载 GLB。">
-<title>Character Studies · 单图角色建模对照</title>
-<meta property="og:title" content="Character Studies · 单图角色建模对照">
-<meta property="og:description" content="13 张参考图，26 个模型。同步对照两组角色的轮廓、材质和转台视频。">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fa">
+<title>角色与机械零件建模对照 · 作品总览</title>
+<meta name="description" content="13 件角色八组转台，6 件角色四组同机位对照，5 件机械零件五视图建模。查看原图、转台、同机位静帧和参数化 CAD。">
+<meta property="og:title" content="角色与机械零件建模对照">
 <meta property="og:image" content="https://qsh17.github.io/character-modeling-generation-by-llm/web/overview.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="styles.css?v=6">
-<script src="catalog.js?v=6" defer></script>
-<script src="gallery.js?v=6" defer></script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ui/overview.css">
+<script src="ui/catalog.js" defer></script>
+<script src="ui/series.js" defer></script>
+<script src="ui/locator.js?view=overview" defer></script>
+<script defer src="ui/overview.js?view=overview"></script>
+<link rel="stylesheet" href="ui/mechanical.css">
+<script src="ui/geometry.js" defer></script>
+<script src="ui/mechanical.js" defer></script>
 </head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
-<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8q0-1.4 1.3-.6L21 11.1q1.4.9 0 1.8L7.3 20.8Q6 21.6 6 20.2Z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
-<symbol id="replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
-<symbol id="film" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5.4"/><path d="m10 13 3 4-4 2.5"/></symbol>
-<symbol id="frames" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="book" viewBox="0 0 20 20"><path d="M10 5Q6 2 1.7 3v13q4.5-1 8.3 1.5 3.8-2.5 8.3-1.5V3Q14 2 10 5v12"/></symbol>
+<symbol id="list" viewBox="0 0 20 20"><path d="M7 5h11M7 10h11M7 15h11M2 5h1M2 10h1M2 15h1"/></symbol>
+<symbol id="go" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="folder" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></symbol>
+<symbol id="back" viewBox="0 0 20 20"><path d="m12.5 4-6 6 6 6"/></symbol>
+<symbol id="forward" viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M5 3.5q0-1.2 1.3-.5l11 6.2q1 .8 0 1.6L6.3 17q-1.3.7-1.3-.5Z"/></symbol>
+<symbol id="pause" viewBox="0 0 20 20"><path stroke-width="3.4" d="M6.5 4v12m7-12v12"/></symbol>
+<symbol id="up" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4"/></symbol>
+<symbol id="expand" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></symbol>
+<symbol id="video" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m8.5 7 4.5 3-4.5 3Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="cube" viewBox="0 0 20 20"><path d="m10 1.5 7.5 4.3v8.4L10 18.5l-7.5-4.3V5.8L10 1.5Zm0 17V10l7.5-4.2M10 10 2.5 5.8"/></symbol>
 </svg>
-<header><div class="wrap bar">
-<a class="brand" href="#compare" aria-label="角色建模对照首页"><img src="icon.svg" width="32" height="32" alt="">Character Studies</a>
-<nav aria-label="主导航"><button data-tab="compare" class="selected">作品对照</button><button data-tab="data">测试数据</button><button data-tab="method">实验说明</button></nav>
-<a class="git" href="https://github.com/qsh17/character-modeling-generation-by-llm" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#out"/></svg></a>
-</div></header>
-<main class="wrap">
-<section id="compare" aria-label="作品对照">
-<div class="hero">
-<div><div class="eyebrow"><span class="dash"></span> SINGLE IMAGE TO 3D <span class="divider">/</span> 单图角色建模</div>
-<h1 id="heading" aria-live="polite">Tide Navigator</h1></div>
-<div class="switcher"><button id="previous" aria-label="上一个角色" title="上一件（←）"><svg class="flip"><use href="#arrow"/></svg></button><span><b id="number">05</b> <i>/</i> <span id="total">13</span></span><button id="next" aria-label="下一个角色" title="下一件（→）"><svg><use href="#arrow"/></svg></button></div>
-</div>
-<div class="showcase" id="stage">
-<div class="panels">
-<article class="panel ref">
-<button class="art" data-zoom="0" aria-label="放大原图"><img id="reference" alt="原始参考图" fetchpriority="high"><span class="magnify"><svg><use href="#expand"/></svg></span></button>
-<div class="caption"><h2>参考图</h2><a id="png" download>PNG <svg><use href="#download"/></svg></a></div>
-</article>
-<article class="panel">
-<button class="art" data-zoom="1" aria-label="放大 GPT-6.3 转台"><video id="v1" playsinline muted preload="none"></video><img class="freeze" alt="GPT-6.3 转台抽帧" hidden><span class="magnify"><svg><use href="#expand"/></svg></span></button>
-<div class="caption"><h2>GPT-6.3 <span>Astra</span></h2><div class="files"><a data-glb="0">GLB <svg><use href="#download"/></svg></a><a data-mp4="0">MP4 <svg><use href="#download"/></svg></a></div></div>
-</article>
-<article class="panel">
-<button class="art" data-zoom="2" aria-label="放大 DeepSeek 转台"><video id="v2" playsinline muted preload="none"></video><img class="freeze" alt="DeepSeek 转台抽帧" hidden><span class="magnify"><svg><use href="#expand"/></svg></span></button>
-<div class="caption"><h2>DeepSeek <span>1214</span></h2><div class="files"><a data-glb="1">GLB <svg><use href="#download"/></svg></a><a data-mp4="1">MP4 <svg><use href="#download"/></svg></a></div></div>
-</article>
-</div>
-<div class="transport">
-<button class="primary" id="playPause" aria-label="同步播放" title="同步播放 / 暂停（空格）"><svg><use id="glyph" href="#play"/></svg></button>
-<button id="restart" aria-label="回到起点" title="回到起点"><svg><use href="#replay"/></svg></button>
-<span class="clock" id="timer">00.0</span>
-<div class="timeline"><input aria-label="转台时间" id="time" type="range" min="0" max="10" step="0.01" value="0"><div class="ticks" aria-hidden="true"></div></div>
-<span class="clock end">10.0 s</span>
-<button id="rate" title="切换速度" aria-label="播放速度">1×</button>
-<div class="modes"><button id="motion" class="selected" aria-label="同步播放模式"><svg><use href="#film"/></svg>同步转台</button><button id="stills" aria-label="切换四个定帧"><svg><use href="#frames"/></svg>定帧</button></div>
-</div>
-<div class="samples" hidden><span>同一时刻的画面</span><div id="markers"><button data-sec="0">0 s</button><button data-sec="2.5">2.5 s</button><button data-sec="5">5 s</button><button data-sec="7.5">7.5 s</button></div></div>
-<p id="notice" role="status" hidden></p>
-</div>
-<div class="stripHeader"><h3>角色索引</h3><span id="indexLabel"></span><span class="hint">左右拖动画面转动　　←　→　切换角色　　空格　播放 / 暂停</span></div>
-<div class="strip" id="strip" aria-label="选择角色"></div>
+<main>
+<header>
+<a class="readme" href="https://github.com/qsh17/character-modeling-generation-by-llm"><svg><use href="#book"/></svg>README</a>
+<div class="headlinks"><span id="catalog-count">单图角色对照</span><button id="jump" aria-haspopup="dialog" title="跳转到角色或零件"><svg><use href="#list"/></svg>目录</button></div>
+</header>
+<article>
+<section class="intro">
+<h1>角色与机械零件建模对照</h1>
+<p>单图角色 <b>·</b> <span id="finished-count"></span>带材质成品 <b>/</b> <span id="mesh-count"></span>初始网格 <b>/</b> 五视图零件 · 4 组建模</p>
+<nav aria-label="快速访问">
+<a class="lead" id="launch" href="compare.html?play=1#05-tide-navigator"><svg><use href="#play"/></svg>进入交互展厅</a><b>·</b>
+<a href="#works">模型与视频</a><b>·</b>
+<a href="#series">四模型对照</a><b>·</b>
+<a href="#mechanical">机械零件对照</a><b>·</b>
+<a href="#measure">测量数据</a><b>·</b>
+<a href="#prompts">英文提示词</a><b>·</b>
+<a href="https://github.com/qsh17/character-modeling-generation-by-llm/releases">下载原件</a>
+</nav>
+<p style="font-size:14px;color:#59636e">全部预览和零件文件已开放。新增角色原件正在上传，灰色文件名暂不可下载。</p>
 </section>
-<section id="data" class="extra" hidden>
-<div class="eyebrow"><span class="dash"></span> MEASUREMENTS</div><h1>测试数据</h1>
-<p>每组从左到右为 GPT-6.3 Astra 和 DeepSeek 1214。点击角色名可回到作品对照。三角面按 Blender 导入后的场景计数，每份包含用于显示骨骼的 80 个三角面。面数和骨骼数不能衡量还原度。</p>
-<div class="scroll"><table><thead><tr><th>角色</th><th>三角面</th><th>骨骼</th><th>材质</th><th>内嵌图</th></tr></thead><tbody id="values"></tbody></table></div>
-<div class="actions"><a href="data/measurements.csv" download>两组测量数据 ↓</a><a href="data/deepseek-runs.csv" download>DeepSeek 运行记录 ↓</a></div>
+<div id="works" class="sectiontitle">
+<h2>作品索引</h2>
+<span class="totals">模型与转台</span>
+<div class="modes" role="group" aria-label="选择对比方式"><button id="all" type="button">全部并排</button><button id="two" type="button">双组精看</button></div>
+<button type="button" id="enlarge" aria-pressed="false"><svg><use href="#expand"/></svg><span>大图</span></button>
+<label class="auto"><input type="checkbox" id="auto" checked><span aria-hidden="true"></span>滚动自动播放</label>
+</div>
+<div class="quick" aria-label="在右栏查看初始网格" role="group">
+<span>右栏快选</span><div id="quick"></div>
+<button type="button" id="reset">恢复成品对照</button>
+</div>
+<div class="matrix">
+<div class="pan" hidden><button id="earlier" type="button" aria-label="向左滚动"><svg><use href="#back"/></svg></button><span>左右滑动查看全部模型</span><button id="later" type="button" aria-label="向右滚动"><svg><use href="#forward"/></svg></button></div>
+<div class="columns">
+<button class="jump-again" aria-label="打开角色目录"><svg><use href="#list"/></svg>角色</button>
+<div>参考图</div>
+<div class="choice"><select id="left" aria-label="选择左栏模型"></select><span aria-hidden="true"></span></div>
+<div class="choice"><select id="right" aria-label="选择右栏模型"></select><span aria-hidden="true"></span></div>
+</div>
+<div id="rows"></div>
+</div>
+<section id="series" aria-labelledby="rig-heading">
+<div class="sectiontitle">
+<h2 id="rig-heading">四模型对照</h2>
+<span class="totals">6 张原图 · 24 个模型 · 24 份工程 · 24 段转台</span>
+<div class="modes" role="group" aria-label="切换四模型视角">
+<button type="button" data-view="front" aria-pressed="true">正面</button>
+<button type="button" data-view="angle" aria-pressed="false">斜侧</button>
+<button type="button" data-view="back" aria-pressed="false">背面</button>
+<button type="button" data-view="orbit" aria-pressed="false">转台</button>
+</div>
+<a id="rig-open" href="compare.html?series=rig&amp;play=1#rig-01-dragon-swordsman">进入交互展厅 <svg><use href="#go"/></svg></a>
+</div>
+<div class="rig-info">
+<p>静图由 GLB 在同一灯光和机位下渲染。网页转台为压缩预览，按时间同步，起始角度和转向可能不同。</p>
+<p>01 龙首剑客的 GPT-6.3 Astra 对应原展厅 12 Ivory Tempest，两张原画完全相同。01 全组及 GPT-6.3 均标历史墙钟用时，02–06 的前三组采用 45 分钟有效预算。</p>
+</div>
+<div class="matrix" id="rig-grid">
+<div class="columns"><button type="button" id="rig-menu" class="jump-again" aria-label="打开四模型目录"><svg><use href="#list"/></svg>角色</button><div>参考图</div></div>
+<div id="rig-rows"></div>
+</div>
+<div class="rig-info rig-foot">
+<p>* 06 双翼鸟人 · GPT-6.2-Sol 的 GLB 和工程按时交付。按整秒起点计，视频交付用时 45 分 00.42 秒，保留原片并标记超时。</p>
+<div class="links"><a href="compare.html?series=rig#data">四模型逐题数据</a><span id="rig-csv"></span><span id="rig-prompt"></span><span id="rig-sheets"></span><a href="#series">回到四模型对照 ↑</a></div>
+</div>
 </section>
-<section id="method" class="extra" hidden>
-<div class="eyebrow"><span class="dash"></span> METHODOLOGY</div><h1>实验说明</h1>
-<div class="notes">
-<h2>01　输入与任务</h2><p>13 张参考图，每题给两边提交同一张原图和同一份英文提示词。<a href="prompt.txt">01–12</a> 和 <a href="cases/13-tempest/prompt.txt">13</a> 的正文相同，换行和转义有差别。任务要求复现角色外观、制作材质和可编辑骨架，交付 GLB 及 10 秒环绕视频。悟空选用 Wukong，Cinder Warden 采用首版。</p>
-<h2>02　两批运行</h2><p>GPT-6.3 Astra 使用已有作品，01 为 xhigh，02、13 为 max，03–12 为 ultra。DeepSeek-V4.1-Flash-1214 通过 MiniMax 套餐运行，01–12 为 max，13 为 default。01–12 未限制单题总时长、工具次数或看图次数，01、02、04、11 在原会话续接。13 使用双方首次交付的成品，DeepSeek 建模前还查看过两张本地截图。</p>
-<h2>03　观看方式</h2><p>两段转台按时间同步。左右拖动任一视频可同时改变两段视频的进度，单击可放大。各自的机位、起始角度、转动方向、灯光和渲染配置可能不同。参考图放大时加载原始 PNG。定帧取自原视频，播放使用轻量预览，MP4 链接可下载原始成片。单图看不到的部分由模型推断。</p>
-<h2>04　文件检查</h2><p>26 份 GLB 均重新导入 Blender 5.0.1。每份抽测两个非根关节，旋转 15° 后确认网格顶点随之移动。26 段视频均完整解码，时长均为 10 秒。没有对全部关节、网格拓扑或角色还原度进行盲评。</p>
-</div><div class="actions"><a href="prompt.txt" download>提示词 01–12 ↓</a><a href="cases/13-tempest/prompt.txt" download>提示词 13 ↓</a><a class="release">全部原始文件 ↗</a></div>
+<section id="mechanical" aria-labelledby="part-heading">
+<div class="sectiontitle">
+<h2 id="part-heading">机械零件对照</h2>
+<span class="totals">5 件零件 · 25 张实拍 · 20 组参数化模型</span>
+<div class="modes" id="part-angles" role="group" aria-label="切换全部零件的观察方向">
+<button type="button" aria-pressed="true">斜侧</button><button type="button" aria-pressed="false">反向</button><button type="button" aria-pressed="false">俯视</button><button type="button" aria-pressed="false">仰视</button>
+</div>
+<a class="part-large" href="#part-sheet">对比长图 <svg><use href="#go"/></svg></a>
+</div>
+<div class="part-notes">
+<p>每件用同一组五张照片建模，四组均为 max。成品由各组看照片选定，最右侧的参考几何只用于评测。</p>
+<p>模型按原评测配准，用完整 STL 同机位显示。点照片看五个方向，点模型可旋转放大、与参考几何同步对照。</p>
+</div>
+<div class="matrix" id="part-grid">
+<div class="columns"><button type="button" id="part-menu" class="jump-again" aria-label="打开机械零件目录"><svg><use href="#list"/></svg>零件</button><div>实拍照片<small>前 · 右 · 后 · 左 · 顶</small></div></div>
+<div id="part-rows"></div>
+</div>
+<div class="part-notes part-end">
+<p>列名下为五件等权均值。F@1% 越高越好，CD 越低越好。距离以参考模型最长边为 1，无法直接换算为毫米。用时含工具执行和等待，各组未统一限时。</p>
+<div class="links"><a href="https://github.com/qsh17/character-modeling-generation-by-llm/tree/main/parts">浏览全部零件文件</a><span id="part-data"></span><span id="part-protocol"></span><span id="part-sheet"></span><a href="#mechanical">回到机械零件对照 ↑</a></div>
+</div>
 </section>
+<section id="measure" class="notes">
+<h2>测量数据 · 原 13 件</h2>
+<p>GPT-6.3 Astra 和 DeepSeek-V4.1-Flash-1214 的成品均在 Blender 5.0.1 中重新导入，每份抽测两个非根关节，各旋转 15° 后检查顶点是否移动。成品的三角面统计包含骨骼显示球的 80 个面。</p>
+<p>初始网格由单张原画生成，灰模转台由导出的 GLB 渲染。能导出 GLB 的结果均保留转台，包括形体失败的样例。未导出的样例只展示失败原因。两类作品的制作流程和计算预算各不相同。</p>
+<div class="links"><a href="compare.html#data">查看逐题数据</a><a href="data/mesh-runs.csv" download>初始网格推理记录</a><a class="directory" download href="data/all-characters.csv" title="下载 measurements.csv" data-file="measurements.csv"><svg aria-hidden="true"><use href="#folder"/></svg> 模型测量表</a><a class="directory" download href="data/deepseek-runs.csv" title="下载 deepseek-runs.csv" data-file="deepseek-runs.csv"><svg aria-hidden="true"><use href="#folder"/></svg> DeepSeek 运行记录</a></div>
+</section>
+<section id="prompts" class="notes">
+<h2>英文提示词 · 原 13 件</h2>
+<p>GPT-6.3 Astra 和 DeepSeek 每题收到相同的原图和提示词。两份英文正文的换行和转义写法有差异，以下保留原文。初始网格不使用这两份提示词。</p>
+<details><summary>01–12　英文原文</summary><pre>Create a 3D model of the referenced character including materials and editable rig\
+\
+\## REFERENCES\
+\
+\- Preserve its distinctive anatomy and face\
+\- Match the reference&#x27;s identity, silhouette, anatomy, proportions, colors, and distinctive details from multiple angles\
+\- The 3D model should be indistinguishable from the reference\
+\
+\## SHAPE AND MESH CONSTRUCTION\
+\
+\- Use connected, clean, deformation-friendly surfaces for continuous anatomy; coherent attachment for separate rigid parts . No intersecting piles of primitives\
+\- Geometry serves silhouette and deformation; avoid excessive eyes, hidden geometry or repeated detail\
+&amp;#x20; \- Hair/fur/feathers must look intentional and survive export, not become arbitrary triangular spikes\
+\
+\## UVS, TEXTURES AND MATERIALS\
+\
+\- Create clean UVs with discreet seams, consistent density and padding\
+&amp;#x20; \- Inspect highlighted seam borders, checker distortion and textured seams across moving joints\
+\- Match the reference&#x27;s materials with editable source and exportable PBR/embedded textures\
+&amp;#x20; \- Preserve appearance in the production asset, not just the authoring viewport\
+\
+\## CRITIQUE, IMPROVEMENT AND REGRESSION CHECKS\
+\
+\- Compare references and before/after exports; fix the largest visual defects\
+\- Inspect the actual production asset from multiple angles and in motion\
+\
+Return the GLB and a 10 second orbit video of the unanimated created character.</pre><a class="directory" download href="prompt.txt" title="下载 prompt.txt" data-file="prompt.txt"><svg aria-hidden="true"><use href="#folder"/></svg> 下载提示词</a></details>
+<details><summary>13　英文原文</summary><pre>Create a 3D model of the referenced character including materials and editable rig
+
+## REFERENCES
+
+- Preserve its distinctive anatomy and face
+- Match the reference&#x27;s identity, silhouette, anatomy, proportions, colors, and distinctive details from multiple angles
+- The 3D model should be indistinguishable from the reference
+
+## SHAPE AND MESH CONSTRUCTION
+
+- Use connected, clean, deformation-friendly surfaces for continuous anatomy; coherent attachment for separate rigid parts . No intersecting piles of primitives
+- Geometry serves silhouette and deformation; avoid excessive eyes, hidden geometry or repeated detail
+  - Hair/fur/feathers must look intentional and survive export, not become arbitrary triangular spikes
+
+## UVS, TEXTURES AND MATERIALS
+
+- Create clean UVs with discreet seams, consistent density and padding
+  - Inspect highlighted seam borders, checker distortion and textured seams across moving joints
+- Match the reference&#x27;s materials with editable source and exportable PBR/embedded textures
+  - Preserve appearance in the production asset, not just the authoring viewport
+
+## CRITIQUE, IMPROVEMENT AND REGRESSION CHECKS
+
+- Compare references and before/after exports; fix the largest visual defects
+- Inspect the actual production asset from multiple angles and in motion
+
+Return the GLB and a 10 second orbit video of the unanimated created character.</pre><a class="directory" download href="cases/13-tempest/prompt.txt" title="下载 prompt.txt" data-file="prompt.txt"><svg aria-hidden="true"><use href="#folder"/></svg> 下载提示词</a></details>
+</section>
+<section class="notes">
+<h2>实验说明 · 原 13 件</h2>
+<p>GPT-6.3 Astra 的 01 使用 xhigh，02 和 13 使用 max，03–12 使用 ultra。DeepSeek 的 01–12 使用 max，13 使用 default。第 13 题中 DeepSeek 建模前还查看了两张本地截图。</p>
+<p>默认将原画和全部结果并排展示，每行的转台按播放时间同步，网页为压缩预览，已启用的 MP4 链接提供原片。切换到「双组精看」可在表头任选两组对照。选中另一侧的模型会交换左右位置。机位、转向、灯光与渲染设置各自独立，背面由模型推断。点击参考图或模型可在本页放大。点击下载图标可下载对应文件，点击「进入展厅」可同步拖动转台。</p>
+<a href="compare.html#method">完整实验说明 <svg><use href="#go"/></svg></a>
+</section>
+</article>
+<footer><span>Character Studies</span><a href="#top"><svg><use href="#up"/></svg>回到顶部</a></footer>
 </main>
-<footer class="wrap"><span>13 张原图　/　26 个模型　/　26 段转台</span><a class="release">下载原始文件 <svg><use href="#out"/></svg></a></footer>
-<dialog id="zoom"><div class="zoomhead"><span id="zoomtitle"></span><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div><div id="viewer"></div></dialog>
-</body></html>
+<dialog id="contents" aria-label="作品目录"><div class="dialogbar"><strong>作品目录</strong><button aria-label="关闭目录"><svg><use href="#close"/></svg></button></div><div id="menu"></div></dialog>
+<dialog id="lightbox" aria-labelledby="caption">
+<div class="dialogbar">
+  <strong id="caption"></strong>
+  <a id="locate"><svg><use href="#folder"/></svg><span>下载文件</span></a>
+  <button class="dismiss" aria-label="关闭放大预览" title="关闭（Esc）"><svg><use href="#close"/></svg></button>
+</div>
+<div id="detail"></div>
+<p id="observation" hidden></p>
+<div class="viewerfoot">
+  <button id="prior" title="上一张（←）" aria-label="上一张"><svg><use href="#back"/></svg></button>
+  <div id="views" role="group" aria-label="查看当前角色">
+    <button>参考图</button>
+  </div>
+  <button id="after" title="下一张（→）" aria-label="下一张"><svg><use href="#forward"/></svg></button>
+</div>
+</dialog>
+<dialog id="part-view" aria-labelledby="part-label">
+<div class="dialogbar"><strong id="part-label"></strong><a id="part-locate"><svg><use href="#folder"/></svg> 下载文件</a><button aria-label="关闭零件预览"><svg><use href="#close"/></svg></button></div>
+<div class="part-tools"><span id="part-instruction"></span><div id="part-actions"><button id="part-compare" type="button" aria-pressed="true">对照参考</button><button type="button" id="part-zoom-out" aria-label="缩小">−</button><button type="button" id="part-reset">复位</button><button type="button" id="part-zoom-in" aria-label="放大">＋</button></div></div>
+<div id="part-viewport">
+<img id="part-original" alt="" hidden>
+<div id="part-main" hidden><canvas></canvas><b></b></div>
+<div id="part-target" hidden><canvas></canvas><b>参考几何</b></div>
+<p id="part-alert" role="status" hidden></p>
+</div>
+<div id="part-legend"></div>
+<div class="part-tabs" role="group" aria-label="切换照片或建模结果"></div>
+</dialog>
+</body>
+</html>

@@ -1,11 +1,33 @@
-<h1 align="center">Character Modeling Generation by LLM</h1>
-<p align="center">单图角色建模对照　·　GPT-6.3 Astra　/　DeepSeek-V4.1-Flash-1214</p>
-<p align="center">
-  <a href="https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#05-tide-navigator"><b>播放同步转台</b></a>　·　
-  <a href="https://github.com/qsh17/character-modeling-generation-by-llm/releases/tag/v1.0.0">模型与视频</a>　·　
-  <a href="data/measurements.csv">测量数据</a>　·　
-  <a href="prompt.txt">英文提示词</a>
-</p>
+<h1 align="center">角色与机械零件建模对照</h1>
+<p align="center"><a href="https://qsh17.github.io/character-modeling-generation-by-llm/"><b>打开作品总览</b></a>　·　<a href="https://qsh17.github.io/character-modeling-generation-by-llm/#works">角色八组并排</a>　·　<a href="https://qsh17.github.io/character-modeling-generation-by-llm/#series">角色四模型对照</a>　·　<a href="https://qsh17.github.io/character-modeling-generation-by-llm/#mechanical">五视图机械零件</a>　·　<a href="https://github.com/qsh17/character-modeling-generation-by-llm/releases">下载原件</a></p>
+
+| 对照 | 输入与产出 | 看什么 |
+| --- | --- | --- |
+| [13 件角色，八组对照](https://qsh17.github.io/character-modeling-generation-by-llm/#works) | 13 张原画，26 份带骨骼成品，76 份初始网格，2 项没有导出 | [同步转台](https://qsh17.github.io/character-modeling-generation-by-llm/compare.html?play=1#10-jade-sentinel) · [测量表](data/all-characters.csv) · [推理与失败记录](data/mesh-runs.csv) |
+| [6 件角色，四组对照](https://qsh17.github.io/character-modeling-generation-by-llm/#series) | 6 张原画，24 份 GLB、Blender 工程和 10 秒转台 | [同机位正面](series/对比图/正面.png) · [斜侧](series/对比图/斜侧.png) · [背面](series/对比图/背面.png) · [测量表](series/measurements.csv) |
+| [5 件机械零件，四组对照](https://qsh17.github.io/character-modeling-generation-by-llm/#mechanical) | 25 张实拍，20 组 STEP、STL 和参数程序，5 份参考几何 | [对比长图](parts/对比图/五件零件对照.png) · [测量表](parts/measurements.csv) · [零件文件](parts/) |
+
+全部预览和零件文件已开放。新增角色原件正在上传，灰色文件名暂不可下载。
+
+## 八组对照中的初始网格
+
+Direct3D-V3 1.1、Hunyuan3D-2.1、TRELLIS.2-4B、TRELLIS.2 Turbo、Dust-4B 和 Code-Any-Shape-4B 的结果与原画、两份带骨骼成品并排。前景处理、重采样和解码条件见[逐件记录](data/mesh-runs.csv)。悟空的 Dust-4B、Snowline 的 Code-Any-Shape-4B 没有导出网格，保留失败说明。能导出的形体失败项仍有预览和原文件。各组任务、计算预算、渲染方式不同。
+
+## 六件角色的四模型对照
+
+[![六件角色四模型同机位正面对照](series/对比图/正面.png)](https://qsh17.github.io/character-modeling-generation-by-llm/#series)
+
+静态视图使用相同机位和光照。原始转台按时间同步，起拍角度和转向有差异。01 龙首剑客使用原展厅的 12 Ivory Tempest，参考 PNG 的 SHA-256 相同。01 的四组和全部 GPT-6.3 Astra 作品记录历史墙钟时间。02–06 的前三组采用 45 分钟有效预算，保留 06 的视频超时。参数与面数口径见[测量表](series/measurements.csv)和[任务正文](series/prompt.txt)。
+
+## 五件机械零件的四模型对照
+
+[![五件机械零件与参考几何并排展示](parts/对比图/五件零件对照.png)](https://qsh17.github.io/character-modeling-generation-by-llm/#mechanical)
+
+双叉耳套筒、六耳法兰罩、三眼曲臂、侧孔轴承座、弧槽支架，每件用相同五张照片。GPT-6.0 Astra、GPT-6.1 Sol、GPT-6.2 Astra 和 GPT-6.3 Astra 分别依据照片选定版本，之后再与参考几何配准评分。点击作品总览里的零件模型，可以拖动对照参考件，查看内腔和孔位。
+
+[原始文件](parts/) · [测量说明](parts/测量说明.txt) · [逐版得分](parts/测量记录/cases.csv) · [选定版用时](parts/测量记录/runtime.csv)
+
+## 原始双组展厅
 
 [![点击播放 Tide Navigator 的两组同步转台](web/overview.jpg)](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#05-tide-navigator)
 
@@ -13,7 +35,7 @@
 
 每题使用同一张原图和同一份提示词。两组作品来自不同批次，运行环境、推理档位和渲染条件有差异。下方保留各自的原始画面，方便逐题观察。
 
-## 作品索引
+## 13 件角色的两组成品
 
 点击角色名查看四个时刻的定帧，点击任一模型预览图直接播放该角色的两组转台。
 
@@ -33,7 +55,7 @@
 | [12 Ivory Tempest](cases/12-ivory-tempest/README.md) | [<img src="web/12-ivory-tempest.webp" width="204" alt="参考图">](cases/12-ivory-tempest/reference.png) | [<img src="cases/12-ivory-tempest/gpt-6.3/view-0.jpg" width="208" alt="GPT-6.3 Astra">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#12-ivory-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-gpt-6.3.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-gpt-6.3.mp4) | [<img src="cases/12-ivory-tempest/deepseek-1214/view-0.jpg" width="208" alt="DeepSeek-V4.1-Flash-1214">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#12-ivory-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-deepseek-1214.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/12-ivory-tempest-deepseek-1214.mp4) |
 | [13 Tempest](cases/13-tempest/README.md) | [<img src="web/13-tempest.webp" width="204" alt="参考图">](cases/13-tempest/reference.png) | [<img src="cases/13-tempest/gpt-6.3/view-0.jpg" width="208" alt="GPT-6.3 Astra">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#13-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-gpt-6.3.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-gpt-6.3.mp4) | [<img src="cases/13-tempest/deepseek-1214/view-0.jpg" width="208" alt="DeepSeek-V4.1-Flash-1214">](https://qsh17.github.io/character-modeling-generation-by-llm/?play=1#13-tempest)<br>[GLB](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-deepseek-1214.glb) · [MP4](https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v1.0.0/13-tempest-deepseek-1214.mp4) |
 
-## 样例与方法
+## 两组成品的建模条件
 
 - 每题只有一张原图。任务要求匹配角色的外观、比例、轮廓和材质，制作可编辑骨架、UV 和贴图，检查导出结果，交付 GLB 和静态角色的 10 秒环绕视频。同题两边的原图和提示词完全一致。[01–12](prompt.txt) 与 [13](cases/13-tempest/prompt.txt) 的英文正文相同，保留了各自的换行和转义。
 - 悟空的两次历史试做使用了像素相同的原图，选用 Wukong 这一份。Cinder Warden 采用首版。后续精修、技能动画和加音效版本均未纳入。
@@ -42,13 +64,13 @@
 - 13 取双方首次交付的成品。DeepSeek 在建模前另查看了两张本地截图，计入读图次数。两边的初始输入相同，不能据此认定运行中看到的画面也相同。
 - 两组使用各自生成的转台画面。视频按相同时间点抽帧，起始角度、透视、灯光和构图可能不同。背面等原图不可见的细节由模型推断。
 
-## 文件检查
+## 两组成品的文件检查
 
 两组 26 个 GLB 均用 Blender 5.0.1 重新导入。每个模型抽测两个非根关节，各旋转 15° 后检查顶点位置是否改变，再恢复姿势。两组视频均完整解码，并按实际帧数和帧率核对时长。按导入后的场景统计网格和三角面，每份均含一个用于显示骨骼的辅助球，计 1 个网格、80 个三角面。
 
 这些检查只说明文件可读取、抽测关节有网格跟随以及视频时长符合要求。未对全部关节、拓扑质量和视觉还原度作盲评。三角面数量不作为质量分数。
 
-## 下载与校验
+## 原有两组成品的下载与校验
 
 [Releases](https://github.com/qsh17/character-modeling-generation-by-llm/releases/tag/v1.0.0) 中按题号和模型命名，每题有两份 GLB 和两段 MP4。GLB 已内嵌纹理，可直接在 Blender 中导入。网页上的视频经过压缩，原始视频请从发布页下载。仓库内有原图、四个时刻的预览、任务正文和数据表。
 
