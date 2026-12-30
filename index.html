@@ -8,15 +8,15 @@ if (/^#(?:0[1-9]|1[0-3])-/.test(location.hash) || new URLSearchParams(location.s
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f8fa">
 <title>角色与机械零件建模对照 · 作品总览</title>
-<meta name="description" content="13 件角色八组转台，6 件角色四组同机位对照，5 件机械零件五视图建模。查看原图、转台、同机位静帧和参数化 CAD。">
+<meta name="description" content="13 件角色八组转台，6 件角色四组同机位对照，5 件机械零件五视图建模。下载原始网格、Blender 工程、参数化 CAD及转台。">
 <meta property="og:title" content="角色与机械零件建模对照">
 <meta property="og:image" content="https://qsh17.github.io/character-modeling-generation-by-llm/web/overview.jpg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="ui/overview.css">
 <script src="ui/catalog.js" defer></script>
 <script src="ui/series.js" defer></script>
-<script src="ui/locator.js?view=overview" defer></script>
-<script defer src="ui/overview.js?view=overview"></script>
+<script src="ui/locator.js" defer></script>
+<script defer src="ui/overview.js"></script>
 <link rel="stylesheet" href="ui/mechanical.css">
 <script src="ui/geometry.js" defer></script>
 <script src="ui/mechanical.js" defer></script>
@@ -55,7 +55,6 @@ if (/^#(?:0[1-9]|1[0-3])-/.test(location.hash) || new URLSearchParams(location.s
 <a href="#prompts">英文提示词</a><b>·</b>
 <a href="https://github.com/qsh17/character-modeling-generation-by-llm/releases">下载原件</a>
 </nav>
-<p style="font-size:14px;color:#59636e">全部预览和零件文件已开放。新增角色原件正在上传，灰色文件名暂不可下载。</p>
 </section>
 <div id="works" class="sectiontitle">
 <h2>作品索引</h2>
@@ -122,7 +121,7 @@ if (/^#(?:0[1-9]|1[0-3])-/.test(location.hash) || new URLSearchParams(location.s
 </div>
 <div class="part-notes part-end">
 <p>列名下为五件等权均值。F@1% 越高越好，CD 越低越好。距离以参考模型最长边为 1，无法直接换算为毫米。用时含工具执行和等待，各组未统一限时。</p>
-<div class="links"><a href="https://github.com/qsh17/character-modeling-generation-by-llm/tree/main/parts">浏览全部零件文件</a><span id="part-data"></span><span id="part-protocol"></span><span id="part-sheet"></span><a href="#mechanical">回到机械零件对照 ↑</a></div>
+<div class="links"><a href="https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/v2.0.0/mechanical-five-view.zip">整组下载 ZIP</a><span id="part-data"></span><span id="part-protocol"></span><span id="part-sheet"></span><a href="#mechanical">回到机械零件对照 ↑</a></div>
 </div>
 </section>
 <section id="measure" class="notes">
@@ -192,7 +191,7 @@ Return the GLB and a 10 second orbit video of the unanimated created character.<
 <section class="notes">
 <h2>实验说明 · 原 13 件</h2>
 <p>GPT-6.3 Astra 的 01 使用 xhigh，02 和 13 使用 max，03–12 使用 ultra。DeepSeek 的 01–12 使用 max，13 使用 default。第 13 题中 DeepSeek 建模前还查看了两张本地截图。</p>
-<p>默认将原画和全部结果并排展示，每行的转台按播放时间同步，网页为压缩预览，已启用的 MP4 链接提供原片。切换到「双组精看」可在表头任选两组对照。选中另一侧的模型会交换左右位置。机位、转向、灯光与渲染设置各自独立，背面由模型推断。点击参考图或模型可在本页放大。点击下载图标可下载对应文件，点击「进入展厅」可同步拖动转台。</p>
+<p>默认将原画和全部结果并排展示，每行的转台按播放时间同步，网页为压缩预览，MP4 链接提供原片。切换到「双组精看」可在表头任选两组对照。选中另一侧的模型会交换左右位置。机位、转向、灯光与渲染设置各自独立，背面由模型推断。点击参考图或模型可在本页放大。点击下载图标可下载对应文件，点击「进入展厅」可同步拖动转台。</p>
 <a href="compare.html#method">完整实验说明 <svg><use href="#go"/></svg></a>
 </section>
 </article>

@@ -335,19 +335,13 @@ const fileLocation=(()=>{
  function link(path){
   const name=names[path];
   if(!name)return path;
-  if(!previous.has(name))return '';
-  return 'https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/'+'v1.0.0'+'/'+name;
+  return 'https://github.com/qsh17/character-modeling-generation-by-llm/releases/download/'+(previous.has(name)?'v1.0.0':'v2.0.0')+'/'+name;
  }
  function preview(path){
   if(!names[path])throw Error('找不到转台预览 '+path);
   return 'media/'+names[path];
  }
  function connect(a,dir,file){
-  if(!link(dir+file)){
-   a.removeAttribute('href');a.removeAttribute('download');a.removeAttribute('data-file');
-   a.setAttribute('aria-disabled','true');a.style.opacity='.52';a.style.cursor='default';a.title='原件上传中';a.setAttribute('aria-label',file+' 上传中');return;
-  }
-  a.removeAttribute('aria-disabled');a.style.opacity='';a.style.cursor='';
   a.href=link(dir+file);a.title='下载 '+file;a.setAttribute('aria-label',a.title);
   a.setAttribute('download','');a.dataset.file=file;
  }

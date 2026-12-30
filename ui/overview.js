@@ -139,7 +139,6 @@ $('#reset').onclick=()=>{
   refreshPair();
 };
 function folderLink(dir,file,label){
-  if(!fileLocation.link(dir+file))return '<span aria-disabled="true" title="原件上传中" style="color:#6a737d">'+label+'</span>';
   const description='下载 '+file;
   return '<a download href="'+fileLocation.link(dir+file)+'" data-file="'+file+'" title="'+description+'" aria-label="'+description+'">'+icon('folder')+label+'</a>';
 }
